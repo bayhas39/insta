@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Instagram Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-camera-retro"></i>
+            <span>InstaScheduler</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="videos.html"><i class="fa-solid fa-video"></i> Videos</a></li>
+            <li><a href="schedules.html"><i class="fa-solid fa-calendar-check"></i> Schedules</a></li>
+            <li><a href="analytics.html" class="active"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar">U</div>
+                <div>
+                    <div class="user-name">Your Account</div>
+                    <div class="user-email">instagram@user.com</div>
+                </div>
+            </div>
+            <a href="#" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1>Analytics</h1>
+            <div class="header-actions">
+                <div class="date-filter">
+                    <select>
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 90 Days</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <section class="analytics-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon views">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Views</h3>
+                        <p class="big-number">0</p>
+                        <p class="change positive">↑ 0% from last period</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon likes">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Likes</h3>
+                        <p class="big-number">0</p>
+                        <p class="change positive">↑ 0% from last period</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon comments">
+                        <i class="fa-solid fa-comment"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Comments</h3>
+                        <p class="big-number">0</p>
+                        <p class="change neutral">→ 0% from last period</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon shares">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Shares</h3>
+                        <p class="big-number">0</p>
+                        <p class="change neutral">→ 0% from last period</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-placeholder">
+                <h3>Engagement Over Time</h3>
+                <div class="chart-box">
+                    <p>No data available yet. Schedule and publish some videos to see analytics.</p>
+                </div>
+            </div>
+
+            <div class="top-videos">
+                <h3>Top Performing Videos</h3>
+                <div class="video-list empty">
+                    <p>No videos to display.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

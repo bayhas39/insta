@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedules - Instagram Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-camera-retro"></i>
+            <span>InstaScheduler</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="videos.html"><i class="fa-solid fa-video"></i> Videos</a></li>
+            <li><a href="schedules.html" class="active"><i class="fa-solid fa-calendar-check"></i> Schedules</a></li>
+            <li><a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar">U</div>
+                <div>
+                    <div class="user-name">Your Account</div>
+                    <div class="user-email">instagram@user.com</div>
+                </div>
+            </div>
+            <a href="#" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1>Schedules</h1>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search schedules...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <button class="btn-add" onclick="openScheduleModal()"><i class="fa-solid fa-plus"></i> New Schedule</button>
+            </div>
+        </header>
+
+        <section class="schedules-section">
+            <div class="section-header">
+                <h2>Scheduled Videos</h2>
+                <p>Schedule multiple videos by date and time</p>
+            </div>
+
+            <div class="schedule-filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Pending</button>
+                <button class="filter-btn">Published</button>
+                <button class="filter-btn">Failed</button>
+            </div>
+
+            <div class="schedule-list">
+                <div class="table-header">
+                    <span>Video</span>
+                    <span>Caption</span>
+                    <span>Date & Time</span>
+                    <span>Status</span>
+                    <span>Actions</span>
+                </div>
+                <div class="table-body empty">
+                    <p>No scheduled videos yet.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Schedule Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeScheduleModal()">&times;</span>
+            <h2>Schedule New Video</h2>
+            <form id="scheduleForm">
+                <div class="form-group">
+                    <label>Select Video</label>
+                    <select>
+                        <option>No videos available - upload one first</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Caption</label>
+                    <textarea placeholder="Write a caption..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time">
+                </div>
+                <button type="submit" class="btn-submit">Schedule Video</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
