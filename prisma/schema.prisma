@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Account {
+  id        String   @id @default(uuid())
+  instagramId String  @unique
+  username  String
+  accessToken String
+  tokenExpiresAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  schedules Schedule[]
+  uploadedVideos UploadedVideo[]
+}
+
+model Schedule {
+  id          String   @id @default(uuid())
+  accountId   String
+  videoUrl    String   // path to uploaded video file
+  videoFilename String  // original filename
+  caption     String?
+  scheduledAt DateTime
+  status      String   @default("pending") // pending, published, failed, cancelled
+  publishedAt DateTime?
+  errorMessage String?
+  retryCount   Int      @default(0)
+  maxRetries   Int      @default(3)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  account     Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+}
+
+model UploadedVideo {
+  id        String   @id @default(uuid())
+  accountId String
+  filename  String
+  path      String
+  size      Int
+  mimeType  String
+  createdAt DateTime @default(now())
+
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+}
