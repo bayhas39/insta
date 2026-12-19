@@ -511,6 +511,19 @@
         border-color: var(--primary);
     }
 
+    .btn-cancel {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        color: var(--text-secondary);
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-family: inherit;
+    }
+
+    .btn-cancel:hover { background: #f1f5f9; }
+
     .status-badge {
         display: inline-flex;
         padding: 0.25rem 0.7rem;
@@ -1241,6 +1254,18 @@
         </div>
     </div>
 
+    <!-- Custom confirm dialog (replaces Chrome's native confirm) -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2>Are you sure?</h2>
+            <p id="confirmText" style="color: var(--text-secondary); margin-bottom: 1.5rem;"></p>
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                <button type="button" class="btn-cancel" onclick="closeConfirmModal()">Cancel</button>
+                <button type="button" class="btn-danger" style="background: var(--primary);" onclick="confirmYes()">Yes</button>
+            </div>
+        </div>
+    </div>
+
     <script>
     // ========================================
     // INSTAGRAM SCHEDULER - DASHBOARD SCRIPT
@@ -1385,7 +1410,7 @@
     }
 
     function openUploadModal() {
-        alert('Upload feature coming soon! In the full version, this would open a file picker for your video.');
+        showToast('Upload feature coming soon! In the full version, this would open a file picker for your video.');
     }
 
     function closeUploadModal() {
@@ -1407,7 +1432,7 @@
             document.getElementById('scheduleTime').value = pad(next.getHours()) + ':' + pad(next.getMinutes());
             modal.style.display = 'flex';
         } else {
-            alert('Schedule feature coming soon!');
+            showToast('Schedule feature coming soon!');
         }
     }
 
@@ -1434,14 +1459,14 @@
                 e.preventDefault();
                 const fileInput = document.getElementById('scheduleVideoFile');
                 if (!fileInput.files.length) {
-                    alert('Please select a video file');
+                    showToast('Please select a video file', 'error');
                     return;
                 }
                 const caption = document.getElementById('scheduleCaption').value.trim();
                 const dateVal = document.getElementById('scheduleDate').value;
                 const timeVal = document.getElementById('scheduleTime').value;
                 if (!dateVal || !timeVal) {
-                    alert('Please select a date and time');
+                    showToast('Please select a date and time', 'error');
                     return;
                 }
 
@@ -1469,7 +1494,7 @@
                 // Show the new schedule under its own status filter
                 filterSchedules(entry.status);
 
-                alert('Video "' + file.name + '" scheduled successfully!');
+                showToast('Video "' + file.name + '" scheduled successfully!', 'success');
                 closeAddModal();
                 scheduleForm.reset();
             });
@@ -1554,6 +1579,7 @@
         });
         document.querySelectorAll('.filter-btn').forEach(function(btn) {
             var f = btn.getAttribute('data-filter');
+            if (!f) return;
             var label = f.charAt(0).toUpperCase() + f.slice(1);
             btn.textContent = label + ' (' + counts[f] + ')';
         });
@@ -1602,21 +1628,21 @@
     };
 
     window.deleteSchedule = function(index) {
-        if (confirm('Delete this scheduled video?')) {
+        showConfirm('Delete this scheduled video?', function() {
             scheduledVideos.splice(index, 1);
             saveData();
             renderSchedulesTable();
-        }
+        });
     };
 
     // ---- Delete Video ----
     window.deleteVideo = function(index) {
-        if (confirm('Delete this video?')) {
+        showConfirm('Delete this video?', function() {
             uploadedVideos.splice(index, 1);
             saveData();
             renderVideosTable();
             populateVideoDropdown();
-        }
+        });
     };
 
     // ---- Escape HTML helper ----
@@ -1682,30 +1708,30 @@
 
     // ---- Utility Functions ----
     function logout() {
-        if (confirm('Are you sure you want to logout?')) {
-            alert('Logged out successfully');
+        showConfirm('Are you sure you want to logout?', function() {
+            showToast('Logged out successfully', 'success');
             showSection('dashboard');
-        }
+        });
     }
 
     function disconnectAccount() {
-        if (confirm('Disconnect your Instagram account?')) {
-            alert('Account disconnected');
+        showConfirm('Disconnect your Instagram account?', function() {
+            showToast('Account disconnected', 'success');
             document.getElementById('igUsername').value = '';
             document.getElementById('profilePreview').style.display = 'none';
-        }
+        });
     }
 
     function deleteAllData() {
-        if (confirm('Delete ALL data? This cannot be undone.')) {
-            alert('All data deleted');
-        }
+        showConfirm('Delete ALL data? This cannot be undone.', function() {
+            showToast('All data deleted', 'success');
+        });
     }
 
     function uploadVideo() {
         const fileInput = document.getElementById('videoFile');
         if (!fileInput.files.length) {
-            alert('Please select a video file');
+            showToast('Please select a video file', 'error');
             return;
         }
 
@@ -1722,8 +1748,28 @@
         renderVideosTable();
         populateVideoDropdown();
 
-        alert('Video "' + file.name + '" uploaded successfully!');
+        showToast('Video "' + file.name + '" uploaded successfully!', 'success');
         fileInput.value = '';
+    }
+
+    // ---- Custom confirm dialog (replaces Chrome's native confirm) ----
+    var confirmCallback = null;
+
+    function showConfirm(message, callback) {
+        document.getElementById('confirmText').textContent = message;
+        confirmCallback = callback;
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+
+    function closeConfirmModal() {
+        document.getElementById('confirmModal').style.display = 'none';
+        confirmCallback = null;
+    }
+
+    function confirmYes() {
+        var cb = confirmCallback;
+        closeConfirmModal();
+        if (cb) cb();
     }
 
     // ---- Utility: Show toast notification ----
