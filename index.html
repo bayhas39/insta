@@ -1050,8 +1050,8 @@
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     <h3>Upload New Video</h3>
                     <p>Drag & drop or click to browse</p>
-                    <input type="file" id="videoFile" accept="video/*" class="file-input">
-                    <button class="btn-upload" onclick="uploadVideo()">Upload</button>
+                    <input type="file" id="videoFile" accept="video/*" class="file-input" onchange="uploadVideo()">
+                    <button class="btn-upload" onclick="handleUploadButton()">Upload</button>
                 </div>
             </div>
 
@@ -1410,7 +1410,10 @@
     }
 
     function openUploadModal() {
-        showToast('Upload feature coming soon! In the full version, this would open a file picker for your video.');
+        var fileInput = document.getElementById('videoFile');
+        if (!fileInput) return;
+        fileInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        fileInput.click();
     }
 
     function closeUploadModal() {
@@ -1726,6 +1729,15 @@
         showConfirm('Delete ALL data? This cannot be undone.', function() {
             showToast('All data deleted', 'success');
         });
+    }
+
+    function handleUploadButton() {
+        var fileInput = document.getElementById('videoFile');
+        if (fileInput.files.length) {
+            uploadVideo();
+        } else {
+            fileInput.click();
+        }
     }
 
     function uploadVideo() {
