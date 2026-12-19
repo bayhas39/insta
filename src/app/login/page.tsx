@@ -1,37 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
 
-  // Check for error from URL query (server-side passed via searchParams would be better,
-  // but we keep it client-side simple by checking localStorage set by redirect)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const err = params.get("error");
+    if (err) setError(decodeURIComponent(err));
+  }, []);
+
+  // Server route builds the Meta OAuth URL and sets the state cookie that
+  // the callback verifies - the browser just navigates there.
   const handleLogin = () => {
-    const clientId = process.env.NEXT_PUBLIC_INSTAGRAM_CLIENT_ID;
-    const redirectUri = process.env.NEXT_PUBLIC_INSTAGRAM_REDIRECT_URI;
-
-    if (!clientId || !redirectUri) {
-      setError(
-        "Instagram OAuth is not configured. Please set INSTAGRAM_CLIENT_ID and INSTAGRAM_REDIRECT_URI in your .env file."
-      );
-      return;
-    }
-
-    const state = crypto.randomUUID();
-    localStorage.setItem("oauth_state", state);
-
-    const params = new URLSearchParams({
-      client_id: clientId,
-      redirect_uri: redirectUri,
-      scope:
-        "instagram_business_management,instagram_content_publish,pages_show_list,pages_read_engagement",
-      response_type: "code",
-      state,
-    });
-
-    window.location.href = `https://www.facebook.com/v21.0/dialog/oauth?${params.toString()}`;
+    window.location.href = "/api/auth/instagram/login";
   };
 
   return (
