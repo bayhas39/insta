@@ -750,6 +750,33 @@
         gap: 0.5rem;
     }
 
+    .account-status.disconnected {
+        background: #f1f5f9;
+        color: #64748b;
+    }
+
+    .btn-connect-ig {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        padding: 0.7rem 1.25rem;
+        background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: transform 0.15s, box-shadow 0.15s;
+        font-family: inherit;
+    }
+
+    .btn-connect-ig:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(220, 39, 103, 0.35);
+    }
+
     /* ===== Instagram Profile Preview ===== */
     .username-preview {
         display: flex;
@@ -1156,6 +1183,10 @@
                         <p class="preview-hint" id="previewHint">Enter a username to see your profile icon</p>
                     </div>
                 </div>
+                <button type="button" class="btn-connect-ig" onclick="connectInstagram()">
+                    <i class="fa-brands fa-instagram"></i> Connect with Instagram
+                </button>
+                <p class="preview-hint" id="connectStatus">Not connected yet. Connecting opens Meta's official login window — your password is only ever entered there, never on this site.</p>
                 <div class="form-group">
                     <label>Account Type</label>
                     <select>
@@ -1168,8 +1199,8 @@
                     <label>Connected Facebook Page</label>
                     <input type="text" placeholder="Select or enter Facebook Page">
                 </div>
-                <div class="account-status">
-                    <span class="status-badge connected"><i class="fa-solid fa-check-circle"></i> Connected</span>
+                <div class="account-status disconnected" id="accountStatusBox">
+                    <span class="status-badge" id="accountStatusText">Not connected</span>
                 </div>
             </div>
 
@@ -1304,6 +1335,7 @@
         loadData();
         renderVideosTable();
         renderSchedulesTable();
+        checkInstagramConnection();
         // Flip past-due pending schedules to published automatically
         setInterval(function() {
             if (updateScheduleStatuses()) renderSchedulesTable();
@@ -1762,6 +1794,53 @@
 
         showToast('Video "' + file.name + '" uploaded successfully!', 'success');
         fileInput.value = '';
+    }
+
+    // ---- Connect Instagram (official Meta login via the Next.js app) ----
+    // Your password is only ever entered on Meta's official login page.
+    // The Next.js backend handles the OAuth token exchange securely.
+    function connectInstagram() {
+        var isFile = window.location.protocol === 'file:';
+        var base = isFile ? 'http://localhost:3000' : '';
+        var nextPath = isFile ? '/dashboard' : '/dashboard-static/index.html';
+        window.location.href = base + '/api/auth/instagram/login?next=' + encodeURIComponent(nextPath);
+    }
+
+    async function checkInstagramConnection() {
+        // On file:// the page is a different origin, so the session cookie
+        // cannot be read - manual username preview still works there.
+        if (window.location.protocol === 'file:') return;
+        try {
+            var res = await fetch('/api/auth/me');
+            if (!res.ok) return;
+            var data = await res.json();
+            if (!data || !data.username) return;
+
+            var input = document.getElementById('igUsername');
+            if (input) input.value = data.username;
+
+            var avatarEl = document.querySelector('.sidebar .avatar');
+            if (avatarEl) avatarEl.textContent = data.username.charAt(0).toUpperCase();
+            var nameEl = document.querySelector('.sidebar .user-name');
+            if (nameEl) nameEl.textContent = '@' + data.username;
+            var emailEl = document.querySelector('.sidebar .user-email');
+            if (emailEl) emailEl.textContent = 'Instagram connected';
+
+            var box = document.getElementById('accountStatusBox');
+            if (box) box.classList.remove('disconnected');
+            var txt = document.getElementById('accountStatusText');
+            if (txt) txt.innerHTML = '<i class="fa-solid fa-check-circle"></i> Connected as @' + data.username;
+            var status = document.getElementById('connectStatus');
+            if (status) {
+                status.textContent = 'Connected as @' + data.username;
+                status.style.color = '#16a34a';
+            }
+
+            if (typeof loadProfilePic === 'function') loadProfilePic();
+            showToast('Connected as @' + data.username, 'success');
+        } catch (e) {
+            // Not connected - keep manual username preview mode
+        }
     }
 
     // ---- Custom confirm dialog (replaces Chrome's native confirm) ----

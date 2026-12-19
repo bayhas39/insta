@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { InstagramService } from "@/services/instagram";
-import { signSession, setSessionCookie } from "@/lib/auth";
+import { signSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 export async function GET(request: Request) {
@@ -93,10 +93,37 @@ export async function GET(request: Request) {
       accessToken: account.accessToken,
     });
 
-    const res = NextResponse.redirect(`${process.env.APP_BASE_URL}/dashboard`);
-    setSessionCookie(token);
-    // Clear oauth_state cookie
+    // Optional return path captured at login time (e.g. the static dashboard)
+    const nextCookie = request.headers
+      .get("cookie")
+      ?.split("; ")
+      .find((c) => c.startsWith("post_login_redirect="));
+    let nextPathRaw: string | null = null;
+    try {
+      nextPathRaw = nextCookie
+        ? decodeURIComponent(nextCookie.split("=").slice(1).join("="))
+        : null;
+    } catch {
+      nextPathRaw = null;
+    }
+    const safeNext =
+      nextPathRaw && nextPathRaw.startsWith("/") && !nextPathRaw.startsWith("//")
+        ? nextPathRaw
+        : "/dashboard";
+
+    const res = NextResponse.redirect(`${process.env.APP_BASE_URL}${safeNext}`);
+    // Set the session cookie on THIS redirect response (setting it on a
+    // separate response object silently drops it)
+    res.cookies.set("is_sess", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7, // 7 days, matches lib/auth.ts
+    });
+    // Clear oauth_state + post_login_redirect cookies
     res.cookies.set("oauth_state", "", { maxAge: 0, path: "/" });
+    res.cookies.set("post_login_redirect", "", { maxAge: 0, path: "/" });
     return res;
   } catch (err: any) {
     console.error("OAuth callback error:", err);
