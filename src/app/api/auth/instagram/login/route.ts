@@ -15,7 +15,20 @@ export async function GET(request: Request) {
   const clientId = process.env.INSTAGRAM_CLIENT_ID;
   const redirectUri = process.env.INSTAGRAM_REDIRECT_URI;
 
-  if (!clientId || !redirectUri) {
+  // Detect the untouched .env.example placeholders so users get a clear
+  // in-page message instead of Facebook's "page isn't available" error.
+  const isPlaceholder =
+    !clientId ||
+    clientId === "your-meta-app-id" ||
+    !redirectUri ||
+    redirectUri.includes("your-domain");
+
+  if (isPlaceholder) {
+    if (safeNext) {
+      return NextResponse.redirect(
+        `${process.env.APP_BASE_URL}${safeNext}?ig_error=not_configured`
+      );
+    }
     return NextResponse.json(
       { error: "Instagram OAuth is not configured. Set INSTAGRAM_CLIENT_ID and INSTAGRAM_REDIRECT_URI." },
       { status: 500 }

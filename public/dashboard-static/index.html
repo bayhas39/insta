@@ -1807,6 +1807,17 @@
     }
 
     async function checkInstagramConnection() {
+        // Server sends users back here with ?ig_error=... when Meta is not configured yet
+        var igError = new URLSearchParams(window.location.search).get('ig_error');
+        if (igError === 'not_configured') {
+            showToast('Instagram not configured yet: add your real Meta App ID and Secret to the .env file, then restart the server.', 'error');
+            var errStatus = document.getElementById('connectStatus');
+            if (errStatus) {
+                errStatus.textContent = 'Not configured: put your real Meta App ID + Secret in Desktop\\instagram-scheduler\\.env, then restart the server.';
+                errStatus.style.color = '#dc2626';
+            }
+            return;
+        }
         // On file:// the page is a different origin, so the session cookie
         // cannot be read - manual username preview still works there.
         if (window.location.protocol === 'file:') return;
