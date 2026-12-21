@@ -524,6 +524,40 @@
 
     .btn-cancel:hover { background: #f1f5f9; }
 
+    /* ===== Legal Pages (Terms / Privacy) ===== */
+    .legal-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        max-width: 860px;
+        color: var(--text-primary);
+        line-height: 1.7;
+    }
+
+    .legal-card h2 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .legal-card h3 {
+        font-size: 1.05rem;
+        margin: 1.75rem 0 0.5rem;
+    }
+
+    .legal-card p { margin-bottom: 1rem; color: #334155; }
+
+    .legal-card ul {
+        margin: 0 0 1rem 1.5rem;
+        color: #334155;
+    }
+
+    .legal-card .updated {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
     .status-badge {
         display: inline-flex;
         padding: 0.25rem 0.7rem;
@@ -975,6 +1009,8 @@
             <li><a href="#" onclick="showSection('schedules')" class="nav-link" data-section="schedules"><i class="fa-solid fa-calendar-check"></i> Schedules</a></li>
             <li><a href="#" onclick="showSection('analytics')" class="nav-link" data-section="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
             <li><a href="#" onclick="showSection('settings')" class="nav-link" data-section="settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a href="#" onclick="showSection('terms')" class="nav-link" data-section="terms"><i class="fa-solid fa-scale-balanced"></i> Terms</a></li>
+            <li><a href="#" onclick="showSection('privacy')" class="nav-link" data-section="privacy"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a></li>
         </ul>
         <div class="sidebar-footer">
             <div class="user-info">
@@ -1256,6 +1292,108 @@
             </div>
         </section>
 
+        <!-- ========== TERMS & CONDITIONS SECTION ========== -->
+        <section id="section-terms" class="content-section">
+            <div class="legal-card">
+                <h2>Terms &amp; Conditions</h2>
+                <p class="updated">Last updated: December 21, 2026</p>
+
+                <p>Welcome to <strong>InstaScheduler</strong>. By using this website and service, you agree to these Terms &amp; Conditions. If you do not agree, please do not use the service.</p>
+
+                <h3>1. Description of the Service</h3>
+                <p>InstaScheduler lets you connect your own Instagram account through Meta's official login, upload videos, write captions, and schedule them to be published to your Instagram page at a chosen date and time. The service also provides a dashboard to view your videos, scheduled posts, and basic statistics.</p>
+
+                <h3>2. Your Account</h3>
+                <ul>
+                    <li>You must own, or be authorised to manage, the Instagram account and Facebook Page you connect.</li>
+                    <li>Connecting works only through Meta's official login window. You will never be asked to enter your Instagram password on this website.</li>
+                    <li>You are responsible for keeping your Meta/Facebook credentials secure.</li>
+                    <li>Instagram accounts must be Creator or Business accounts linked to a Facebook Page for publishing to work (an Instagram/Meta requirement).</li>
+                </ul>
+
+                <h3>3. Your Content</h3>
+                <ul>
+                    <li>You retain full ownership of videos and captions you upload.</li>
+                    <li>You grant the service permission to store and transmit your content only as needed to publish it to your Instagram page at your scheduled time.</li>
+                    <li>You must have the rights to publish everything you upload, and your content must comply with Instagram's Community Guidelines and Meta's Terms of Service.</li>
+                </ul>
+
+                <h3>4. Acceptable Use</h3>
+                <p>You agree not to use the service to:</p>
+                <ul>
+                    <li>post spam, misleading, illegal, or harmful content;</li>
+                    <li>impersonate another person or brand;</li>
+                    <li>violate Instagram or Meta policies, or attempt to circumvent them;</li>
+                    <li>upload malware or content you do not have rights to.</li>
+                </ul>
+
+                <h3>5. Availability &amp; Limitations</h3>
+                <p>The service depends on the Instagram Graph API provided by Meta. Posting may fail or be delayed due to Meta API limits, video format requirements, token expiry, or network issues. A video must be reachable at a public URL for Instagram to fetch and publish it. Scheduled publishing requires the service to be running at the scheduled time.</p>
+
+                <h3>6. Disclaimer</h3>
+                <p>The service is provided "as is" without warranties of any kind. We are not responsible for actions taken by Meta/Instagram on your account, including restrictions applied under their policies.</p>
+
+                <h3>7. Termination</h3>
+                <p>You may disconnect your Instagram account at any time from the Settings page. We may suspend access if these terms are violated.</p>
+
+                <h3>8. Changes to These Terms</h3>
+                <p>We may update these Terms from time to time. Continued use of the service after changes means you accept the updated terms.</p>
+
+                <h3>9. Contact</h3>
+                <p>For questions about these Terms, please contact the website owner through the GitHub repository: <a href="https://github.com/bayhas39/insta-new" target="_blank" rel="noopener">github.com/bayhas39/insta-new</a>.</p>
+            </div>
+        </section>
+
+        <!-- ========== PRIVACY POLICY SECTION ========== -->
+        <section id="section-privacy" class="content-section">
+            <div class="legal-card">
+                <h2>Privacy Policy</h2>
+                <p class="updated">Last updated: December 21, 2026</p>
+
+                <p>This Privacy Policy explains what data <strong>InstaScheduler</strong> collects, how it is used, and your choices. This service is not affiliated with Meta or Instagram.</p>
+
+                <h3>1. Information We Collect</h3>
+                <ul>
+                    <li><strong>Instagram account information</strong> (via Meta's official login): your Instagram user ID, username, and a secure access token that allows posting to your page.</li>
+                    <li><strong>Content you provide:</strong> videos you upload, captions, and the dates/times you schedule.</li>
+                    <li><strong>Technical data:</strong> a secure session cookie (httpOnly) that keeps you logged in for 7 days.</li>
+                </ul>
+
+                <h3>2. Information We Never Collect</h3>
+                <p>We never ask for, receive, or store your Instagram or Facebook password. Login happens only inside Meta's official login window.</p>
+
+                <h3>3. How We Use Your Information</h3>
+                <ul>
+                    <li>to publish your scheduled videos and captions to your Instagram page at the times you choose;</li>
+                    <li>to show your scheduled posts, videos, and account status in your dashboard;</li>
+                    <li>to keep your session secure and prevent unauthorised access.</li>
+                </ul>
+                <p>We do not sell your information, and we do not use it for advertising.</p>
+
+                <h3>4. Sharing</h3>
+                <p>Your videos and captions are shared with Meta/Instagram only when you publish them to your own page. We do not share your data with third parties for marketing.</p>
+
+                <h3>5. Storage &amp; Security</h3>
+                <p>Access tokens are stored securely on the server and used only to act on your connected account. Sessions use httpOnly, SameSite cookies. You should still keep your Meta/Facebook account protected with a strong password and two-factor authentication.</p>
+
+                <h3>6. Your Choices &amp; Deletion</h3>
+                <ul>
+                    <li>You can disconnect your Instagram account at any time from the Settings page, which removes the stored access token.</li>
+                    <li>You can delete scheduled videos from the Schedules page.</li>
+                    <li>Scheduled items and uploads stored in your browser (local storage) can be cleared at any time from your browser settings.</li>
+                </ul>
+
+                <h3>7. Data Retention</h3>
+                <p>We keep your connected-account information only while your account remains connected. Disconnecting stops further use of your token.</p>
+
+                <h3>8. Changes to This Policy</h3>
+                <p>We may update this Privacy Policy from time to time. Continued use after changes means you accept the updated policy.</p>
+
+                <h3>9. Contact</h3>
+                <p>For privacy questions, please contact the website owner through the GitHub repository: <a href="https://github.com/bayhas39/insta-new" target="_blank" rel="noopener">github.com/bayhas39/insta-new</a>.</p>
+            </div>
+        </section>
+
     </main>
 
     <!-- ========== MODALS ========== -->
@@ -1403,6 +1541,20 @@
             },
             settings: {
                 title: 'Settings',
+                showSearch: false,
+                showAdd: false,
+                addLabel: '',
+                addIcon: ''
+            },
+            terms: {
+                title: 'Terms & Conditions',
+                showSearch: false,
+                showAdd: false,
+                addLabel: '',
+                addIcon: ''
+            },
+            privacy: {
+                title: 'Privacy Policy',
                 showSearch: false,
                 showAdd: false,
                 addLabel: '',
